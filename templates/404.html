@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}找不到頁面｜{{ brand.name }}{% endblock %}
+
+{% block content %}
+<section class="section not-found-section">
+  <div class="container not-found-box">
+    <p class="not-found-code">404</p>
+    <h1>這個頁面還在烤箱裡</h1>
+    <p>您造訪的連結可能已經移動或不存在，不如回到首頁看看最新的季節作品。</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('index') }}" class="btn btn-primary">返回首頁</a>
+      <a href="{{ url_for('portfolio') }}" class="btn btn-ghost">瀏覽作品集</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

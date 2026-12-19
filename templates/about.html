@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}關於我們｜{{ brand.name }}{% endblock %}
+{% block meta_description %}認識 {{ brand.name }} 的主廚故事、烘焙理念與工作室歷程。{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">ABOUT THE STUDIO</span>
+    <h1 class="page-title">關於 {{ brand.name }}</h1>
+    <p class="page-subtitle">
+      一間藏在青田街靜巷裡的預約制個人甜點工作室，專注於季節與奶油的平衡。
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-split">
+    <div class="about-media">
+      <img
+        src="{{ url_for('static', filename='images/financier.jpg') }}"
+        alt="工作室常溫燒菓子"
+      />
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">{{ studio.role }}</span>
+      <h2>{{ studio.founder }}</h2>
+      <p>{{ studio.bio }}</p>
+      <p class="about-quote">
+        「我喜歡做出讓人吃完最後一口後，仍能輕鬆喝完一杯熱茶、想再期待下一個季節的甜點。」
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-oat">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">OUR CRAFT</span>
+        <h2>烘焙的三個堅持</h2>
+      </div>
+    </div>
+    <div class="pillar-grid">
+      {% for item in studio.philosophy %}
+      <div class="pillar-card">
+        <span class="pillar-num">0{{ loop.index }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow-container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">TIMELINE</span>
+        <h2>工作室歷程</h2>
+      </div>
+    </div>
+    <ol class="timeline">
+      {% for entry in studio.timeline %}
+      <li class="timeline-item">
+        <span class="timeline-year">{{ entry.year }}</span>
+        <p class="timeline-event">{{ entry.event }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

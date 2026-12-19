@@ -1,0 +1,151 @@
+{
+  "brand": {
+    "name": "小麥與白",
+    "english_name": "KŌHAKU PÂTISSERIE",
+    "tagline": "以時間、發酵奶油與當季果物，烘焙溫柔的日常記憶。",
+    "email": "hello@kohaku-patisserie.tw",
+    "instagram": "@kohaku.patisserie",
+    "line": "@kohaku.sweet",
+    "location": "台北市大安區青田街巷弄（採預約取貨制）",
+    "hours": "週三至週日 12:00 – 18:30（週一、二公休）"
+  },
+  "categories": [
+    { "id": "all", "label": "全部作品" },
+    { "id": "cake", "label": "鮮奶油蛋糕" },
+    { "id": "tart", "label": "法式塔派" },
+    { "id": "baked", "label": "常溫燒菓子" },
+    { "id": "chilled", "label": "冷藏慕斯" }
+  ],
+  "desserts": [
+    {
+      "slug": "strawberry-chantilly-shortcake",
+      "title": "大湖草莓雲朵鮮奶油蛋糕",
+      "english_title": "Strawberry Chantilly Shortcake",
+      "category": "cake",
+      "category_label": "鮮奶油蛋糕",
+      "season": "冬・春限定",
+      "year": "2026",
+      "featured": true,
+      "image": "strawberry-shortcake.jpg",
+      "accent": "#e9dcd4",
+      "summary": "北海道十勝鮮奶油與日本薄力粉戚風的輕盈對話，層層夾入現剖大湖豐香草莓。",
+      "description": "為了讓每一口都保持宛如雲朵般的化口性，我們選用低溫慢打的北海道十勝生乳鮮奶油，搭配加入些許蜂蜜提香的綿密海綿蛋糕體。甜度克制，只為襯托當季草莓最純粹的酸甜果韻。",
+      "notes": ["北海道生乳鮮奶油", "大湖豐香草莓", "日本熊本薄力粉", "龍眼花蜜"],
+      "specs": {
+        "尺寸": "4 吋 / 6 吋 / 8 吋",
+        "保存方式": "冷藏 2 天內食用完畢",
+        "甜度": "★★☆☆☆（微甜）",
+        "過敏原": "蛋、奶、麩質"
+      }
+    },
+    {
+      "slug": "uji-matcha-tiramisu-tart",
+      "title": "宇治抹茶焙茶甘納許塔",
+      "english_title": "Uji Matcha & Hojicha Tart",
+      "category": "tart",
+      "category_label": "法式塔派",
+      "season": "常態供應",
+      "year": "2026",
+      "featured": true,
+      "image": "matcha-tart.jpg",
+      "accent": "#dde3d5",
+      "summary": "酥香杏仁沙布列塔殼，盛裝濃醇一保堂宇治抹茶與法芙娜白巧克力甘納許。",
+      "description": "以雙層茶香堆疊層次：底層是帶有些許烘焙堅果氣息的焙茶卡士達，上層注入絲滑的宇治抹茶白巧甘納許，最後灑上極細抹茶粉收尾，苦韻回甘且不膩口。",
+      "notes": ["宇治一保堂抹茶", "京都宇治焙茶", "法芙娜 Ivoire 白巧克力", "依思尼發酵奶油"],
+      "specs": {
+        "尺寸": "單人塔 7.5cm / 6 吋",
+        "保存方式": "冷藏 3 天內食用完畢",
+        "甜度": "★★☆☆☆（茶韻回甘）",
+        "過敏原": "蛋、奶、麩質、堅果"
+      }
+    },
+    {
+      "slug": "burnt-caramel-basque",
+      "title": "焦糖海鹽半熟巴斯克",
+      "english_title": "Burnt Caramel Basque Cheesecake",
+      "category": "chilled",
+      "category_label": "冷藏慕斯",
+      "season": "常態供應",
+      "year": "2026",
+      "featured": true,
+      "image": "basque-cheesecake.jpg",
+      "accent": "#e8d7c3",
+      "summary": "高溫炙烤出焦糖苦香外皮，內芯仍維持微流心的絲絨乳酪口感。",
+      "description": "混合兩種產地的奶油乳酪以平衡酸香與厚度，並手工熬煮琥珀色海鹽焦糖拌入麵糊。冷藏後呈現紮實綿密的起司風味，室溫退冰十分鐘則能品嚐到半熟流心的溫柔質地。",
+      "notes": ["法國奶油乳酪", "馬達加斯加香草莢", "手煮琥珀焦糖", "蓋朗德海鹽"],
+      "specs": {
+        "尺寸": "4 吋 / 6 吋",
+        "保存方式": "冷藏 4 天、冷凍 10 天",
+        "甜度": "★★★☆☆（醇厚適中）",
+        "過敏原": "蛋、奶"
+      }
+    },
+    {
+      "slug": "fig-earl-grey-mille-feuille",
+      "title": "無花果伯爵茶千層派",
+      "english_title": "Fig & Earl Grey Tart",
+      "category": "tart",
+      "category_label": "法式塔派",
+      "season": "夏・秋限定",
+      "year": "2025",
+      "featured": false,
+      "image": "fig-tart.jpg",
+      "accent": "#e5d4d1",
+      "summary": "焦糖化酥皮搭配唐寧伯爵茶香緹鮮奶油，頂部點綴新鮮熟成紫皮無花果。",
+      "description": "反摺派皮烘烤至層層分明且表面微微焦糖化，夾入帶有佛手柑清香的伯爵茶卡士達與香緹。當季無花果的溫潤蜜香與酥皮的脆口形成優雅對比。",
+      "notes": ["台灣當季無花果", "伯爵紅茶", "反摺法式千層酥皮", "馬斯卡彭起司"],
+      "specs": {
+        "尺寸": "單人切片 / 預約整模",
+        "保存方式": "建議當日食用（風味最佳）",
+        "甜度": "★★☆☆☆（淡雅果香）",
+        "過敏原": "蛋、奶、麩質"
+      }
+    },
+    {
+      "slug": "brown-butter-financier",
+      "title": "琥珀焦化奶油費南雪",
+      "english_title": "Brown Butter Financier",
+      "category": "baked",
+      "category_label": "常溫燒菓子",
+      "season": "常態供應",
+      "year": "2025",
+      "featured": false,
+      "image": "financier.jpg",
+      "accent": "#e7d9c6",
+      "summary": "外緣微脆、內裡濕潤，散發濃郁杏仁粉與榛果焦化奶油的經典常溫點心。",
+      "description": "將發酵奶油小火煮至琥珀金黃色澤，釋放迷人的堅果香氣後，迅速拌入烘烤過的美國杏仁粉與蛋白霜。簡單純粹的配方，卻是檢視烘焙火候與原料品質的代表作。",
+      "notes": ["依思尼焦化奶油", "低溫烘焙杏仁粉", "手炒黑糖", "放牧雞蛋白"],
+      "specs": {
+        "尺寸": "單顆 / 8 入木盒",
+        "保存方式": "常溫密封 7 天",
+        "甜度": "★★★☆☆（堅果奶香）",
+        "過敏原": "蛋、奶、麩質、堅果"
+      }
+    }
+  ],
+  "studio": {
+    "founder": "林品妍 Pin-Yen Lin",
+    "role": "主廚 / 甜點創作者",
+    "bio": "曾於東京自由之丘個人甜點店修業兩年，深受日式洋菓子「減法美學」與法式基礎工藝的啟發。2023 年回到台北成立個人工作室「小麥與白」，專注於製作耐吃、低負擔且富有季節感的甜點作品。",
+    "philosophy": [
+      {
+        "title": "減糖不減香",
+        "text": "透過焙火、發酵與柑橘精油提香，讓甜度退居配角，凸顯食材原始的風味輪廓。"
+      },
+      {
+        "title": "順應季節風土",
+        "text": "與台灣小農合作挑選當季熟成水果，每一季只推出少數幾款狀態最完美的配方。"
+      },
+      {
+        "title": "手工少量製作",
+        "text": "每顆蛋糕皆採接單後新鮮製作，拒絕多餘添加物，保留剛出爐時的溫柔質地。"
+      }
+    ],
+    "timeline": [
+      { "year": "2026", "event": "成立線上甜點作品集，開放季節限定客製與品牌茶會合作。" },
+      { "year": "2024", "event": "於大安區青田街設立個人烘焙工作室，開啟雙週一次的預約取貨日。" },
+      { "year": "2023", "event": "結束東京修業返台，開始於市集分享常溫燒菓子與戚風蛋糕。" },
+      { "year": "2021", "event": "赴日本東京製菓專門學校進修，並於個人甜點店擔任內場助手。" }
+    ]
+  }
+}

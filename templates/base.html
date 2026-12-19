@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ brand.name }}｜{{ brand.english_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ brand.tagline }}{% endblock %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand-mark" aria-label="{{ brand.name }} 首頁">
+        <span class="brand-cn">{{ brand.name }}</span>
+        <span class="brand-en">{{ brand.english_name }}</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="切換選單"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="主導覽">
+        <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}is-active{% endif %}">首頁</a>
+        <a href="{{ url_for('portfolio') }}" class="nav-link {% if request.endpoint in ['portfolio', 'dessert_detail'] %}is-active{% endif %}">作品集</a>
+        <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}is-active{% endif %}">關於</a>
+        <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}is-active{% endif %}">聯絡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-title">{{ brand.name }}</p>
+        <p class="footer-en">{{ brand.english_name }}</p>
+        <p class="footer-tagline">{{ brand.tagline }}</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">瀏覽</p>
+        <ul>
+          <li><a href="{{ url_for('index') }}">首頁</a></li>
+          <li><a href="{{ url_for('portfolio') }}">作品集</a></li>
+          <li><a href="{{ url_for('about') }}">關於我們</a></li>
+          <li><a href="{{ url_for('contact') }}">預約與聯絡</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">工作室資訊</p>
+        <ul>
+          <li>{{ brand.location }}</li>
+          <li>{{ brand.hours }}</li>
+          <li><a href="mailto:{{ brand.email }}">{{ brand.email }}</a></li>
+          <li>IG：{{ brand.instagram }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; {{ current_year }} {{ brand.name }} {{ brand.english_name }}. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dessert.title }}｜{{ brand.name }}{% endblock %}
+{% block meta_description %}{{ dessert.summary }}{% endblock %}
+
+{% block content %}
+<section class="section detail-section">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="{{ url_for('index') }}">首頁</a>
+      <span>/</span>
+      <a href="{{ url_for('portfolio') }}">作品集</a>
+      <span>/</span>
+      <span aria-current="page">{{ dessert.title }}</span>
+    </nav>
+
+    <div class="detail-layout">
+      <div class="detail-media" style="background-color: {{ dessert.accent }};">
+        <img
+          src="{{ url_for('static', filename='images/' ~ dessert.image) }}"
+          alt="{{ dessert.title }}"
+        />
+      </div>
+
+      <div class="detail-info">
+        <div class="detail-tags">
+          <span class="pill-soft">{{ dessert.category_label }}</span>
+          <span class="pill-soft">{{ dessert.season }}</span>
+          <span class="pill-year">{{ dessert.year }}</span>
+        </div>
+
+        <h1 class="detail-title">{{ dessert.title }}</h1>
+        <p class="detail-en">{{ dessert.english_title }}</p>
+
+        <p class="detail-lead">{{ dessert.summary }}</p>
+        <p class="detail-desc">{{ dessert.description }}</p>
+
+        <div class="detail-block">
+          <h2>主要食材與風味筆記</h2>
+          <ul class="note-list">
+            {% for note in dessert.notes %}
+            <li>{{ note }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="detail-block">
+          <h2>作品規格</h2>
+          <dl class="spec-table">
+            {% for label, value in dessert.specs.items() %}
+            <div class="spec-row">
+              <dt>{{ label }}</dt>
+              <dd>{{ value }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+        </div>
+
+        <div class="detail-actions">
+          <a href="{{ url_for('contact', subject=dessert.title) }}" class="btn btn-primary">洽詢此款作品</a>
+          <a href="{{ url_for('portfolio') }}" class="btn btn-ghost">返回作品集</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pager-bar">
+      <a href="{{ url_for('dessert_detail', slug=prev_item.slug) }}" class="pager-link">
+        <span class="pager-label">&larr; 上一件作品</span>
+        <span class="pager-title">{{ prev_item.title }}</span>
+      </a>
+      <a href="{{ url_for('dessert_detail', slug=next_item.slug) }}" class="pager-link pager-next">
+        <span class="pager-label">下一件作品 &rarr;</span>
+        <span class="pager-title">{{ next_item.title }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section-oat">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">MORE IN {{ dessert.category|upper }}</span>
+        <h2>同系列延伸作品</h2>
+      </div>
+    </div>
+    <div class="card-grid card-grid-2">
+      {% for item in related %}
+      <article class="dessert-card">
+        <a href="{{ url_for('dessert_detail', slug=item.slug) }}" class="card-link">
+          <div class="card-media" style="background-color: {{ item.accent }};">
+            <img
+              src="{{ url_for('static', filename='images/' ~ item.image) }}"
+              alt="{{ item.title }}"
+              loading="lazy"
+            />
+            <span class="card-badge">{{ item.season }}</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">{{ item.category_label }} · {{ item.year }}</p>
+            <h3 class="card-title">{{ item.title }}</h3>
+            <p class="card-en">{{ item.english_title }}</p>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

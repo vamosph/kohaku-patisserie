@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}聯絡與預約｜{{ brand.name }}{% endblock %}
+{% block meta_description %}預約 {{ brand.name }} 的整模蛋糕、禮盒或洽詢品牌合作。{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">CONTACT &amp; INQUIRY</span>
+    <h1 class="page-title">預約與聯絡</h1>
+    <p class="page-subtitle">
+      工作室採全預約制。無論是節日蛋糕訂購、常溫禮盒或品牌茶會合作，都歡迎來信洽詢。
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <aside class="contact-aside">
+      <div class="info-card">
+        <h2>工作室資訊</h2>
+        <dl class="info-list">
+          <div>
+            <dt>取貨地點</dt>
+            <dd>{{ brand.location }}</dd>
+          </div>
+          <div>
+            <dt>開放時間</dt>
+            <dd>{{ brand.hours }}</dd>
+          </div>
+          <div>
+            <dt>電子郵件</dt>
+            <dd><a href="mailto:{{ brand.email }}">{{ brand.email }}</a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd>{{ brand.instagram }}</dd>
+          </div>
+          <div>
+            <dt>官方 LINE</dt>
+            <dd>{{ brand.line }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="info-note">
+        <h3>訂購小提醒</h3>
+        <ul>
+          <li>整模蛋糕請至少提前 5–7 天預約。</li>
+          <li>禮盒與客製茶點建議提前 2 週聯繫討論。</li>
+          <li>表單目前為展示模式；上線後可串接 Formspree 或 Resend 寄信。</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="contact-form-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}" role="status">
+            {{ message }}
+          </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% set prefill = request.args.get('subject', '') %}
+      <form method="post" action="{{ url_for('contact') }}" class="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">姓名 <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="請輸入您的稱呼" required />
+          </div>
+          <div class="form-field">
+            <label for="email">電子郵件 <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="inquiry_type">洽詢類型</label>
+          <select id="inquiry_type" name="inquiry_type">
+            <option value="整模蛋糕預約">整模蛋糕預約</option>
+            <option value="常溫禮盒訂購">常溫禮盒訂購</option>
+            <option value="品牌茶點與活動合作">品牌茶點與活動合作</option>
+            <option value="一般洽詢">一般洽詢</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="message">留言內容 <span class="required">*</span></label>
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="歡迎分享您想洽詢的作品、預計取貨日期、人數或偏好風味。"
+            required
+          >{% if prefill %}您好，我想洽詢「{{ prefill }}」的相關資訊：{% endif %}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">送出訊息</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

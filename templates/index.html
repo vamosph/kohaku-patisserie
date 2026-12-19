@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-media">
+    <img
+      src="{{ url_for('static', filename='images/hero-patisserie.jpg') }}"
+      alt="{{ brand.name }} 手工草莓鮮奶油蛋糕與午後茶席"
+      class="hero-img"
+    />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container hero-content">
+    <p class="eyebrow">HANDCRAFTED PÂTISSERIE · TAIPEI</p>
+    <h1 class="hero-title">
+      以溫柔的火候，<br />
+      留住季節最純粹的甜。
+    </h1>
+    <p class="hero-subtitle">
+      {{ brand.tagline }}
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('portfolio') }}" class="btn btn-primary">探索甜點作品</a>
+      <a href="{{ url_for('about') }}" class="btn btn-ghost">品牌故事</a>
+    </div>
+  </div>
+</section>
+
+<section class="section intro-section">
+  <div class="container intro-grid">
+    <div class="intro-label">
+      <span class="eyebrow">PHILOSOPHY</span>
+      <h2>減法的甜點美學</h2>
+    </div>
+    <div class="intro-body">
+      <p>
+        我們相信好的甜點不必依賴厚重的甜膩。透過日本北海道生乳、法式發酵奶油與台灣當季果物，
+        在恰到好處的糖分與溫度裡，讓食材自己說話。
+      </p>
+      <p>
+        無論是慶祝重要日子的整模鮮奶油蛋糕，或是配一杯手沖咖啡的常溫燒菓子，
+        希望每一口都像午後灑在餐桌上的陽光一樣，輕盈、安心、值得回味。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-oat">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">SELECTED WORKS</span>
+        <h2>精選季節作品</h2>
+      </div>
+      <a href="{{ url_for('portfolio') }}" class="text-link">查看全部 {{ desserts|length }} 件作品 &rarr;</a>
+    </div>
+
+    <div class="card-grid">
+      {% for item in featured %}
+      <article class="dessert-card">
+        <a href="{{ url_for('dessert_detail', slug=item.slug) }}" class="card-link">
+          <div class="card-media" style="background-color: {{ item.accent }};">
+            <img
+              src="{{ url_for('static', filename='images/' ~ item.image) }}"
+              alt="{{ item.title }}"
+              loading="lazy"
+            />
+            <span class="card-badge">{{ item.season }}</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">{{ item.category_label }} · {{ item.year }}</p>
+            <h3 class="card-title">{{ item.title }}</h3>
+            <p class="card-en">{{ item.english_title }}</p>
+            <p class="card-summary">{{ item.summary }}</p>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container cta-box">
+    <span class="eyebrow">BESPOKE &amp; INQUIRY</span>
+    <h2>客製甜點與合作邀約</h2>
+    <p>
+      提供生日慶祝整模蛋糕、婚禮小物常溫禮盒、品牌活動茶點與攝影配合。
+      歡迎透過表單或社群訊息與我們討論你的想法。
+    </p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary">前往預約與聯絡</a>
+  </div>
+</section>
+{% endblock %}

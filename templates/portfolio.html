@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}作品集｜{{ brand.name }}{% endblock %}
+{% block meta_description %}瀏覽 {{ brand.name }} 的手工鮮奶油蛋糕、法式塔派、常溫燒菓子與冷藏慕斯作品。{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">PORTFOLIO</span>
+    <h1 class="page-title">甜點作品集</h1>
+    <p class="page-subtitle">
+      記錄每一季的風味實驗與定番之作。點擊任一作品，查看食材筆記與保存建議。
+    </p>
+  </div>
+</section>
+
+<section class="section portfolio-section">
+  <div class="container">
+    <div class="filter-bar" role="tablist" aria-label="作品分類篩選">
+      {% for cat in categories %}
+      <a
+        href="{{ url_for('portfolio', category=cat.id) if cat.id != 'all' else url_for('portfolio') }}"
+        class="filter-pill {% if active_category == cat.id %}is-active{% endif %}"
+        role="tab"
+        aria-selected="{{ 'true' if active_category == cat.id else 'false' }}"
+      >
+        {{ cat.label }}
+      </a>
+      {% endfor %}
+    </div>
+
+    {% if desserts %}
+    <div class="card-grid">
+      {% for item in desserts %}
+      <article class="dessert-card">
+        <a href="{{ url_for('dessert_detail', slug=item.slug) }}" class="card-link">
+          <div class="card-media" style="background-color: {{ item.accent }};">
+            <img
+              src="{{ url_for('static', filename='images/' ~ item.image) }}"
+              alt="{{ item.title }}"
+              loading="lazy"
+            />
+            <span class="card-badge">{{ item.season }}</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">{{ item.category_label }} · {{ item.year }}</p>
+            <h2 class="card-title">{{ item.title }}</h2>
+            <p class="card-en">{{ item.english_title }}</p>
+            <p class="card-summary">{{ item.summary }}</p>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p>這個分類目前尚未上架作品。</p>
+      <a href="{{ url_for('portfolio') }}" class="btn btn-ghost">返回全部作品</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
